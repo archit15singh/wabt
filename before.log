@@ -1,0 +1,11 @@
+- test/interp/return-call-ref-stack-cleanup.txt
+  STDOUT MISMATCH:
+  --- expected
+  +++ actual
+  @@ -1 +1 @@
+  -main() => i32:128
+  +main() => i32:32
+
+**** FAILED ******************************************************************
+- test/interp/return-call-ref-stack-cleanup.txt
+    build/wasm-interp out/test/interp/return-call-ref-stack-cleanup/return-call-ref-stack-cleanup.wasm --run-all-exports --enable-function-references

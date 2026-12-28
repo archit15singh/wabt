@@ -1,0 +1,180 @@
+{
+  "base": "4fdb5de2550cb2816fbeb2c84de5d7b55d469257",
+  "candidate": "58a5a0ac8d861c20086fc81f1efb0f55a3d80d04",
+  "contract_sha256": "70e09472a1995aa7c877b8e8c642a91502d54fea89be85311aedaa3b47fc14ca",
+  "regression_paths": [
+    "test/interp/return-call-ref-stack-cleanup.txt"
+  ],
+  "command": [
+    "bash",
+    "-ec",
+    "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-ref-stack-cleanup 2>&1 | sed \"s|$PWD/||g\" "
+  ],
+  "before": {
+    "exit": 1,
+    "expected_exit": 1,
+    "signal": "main() => i32:32",
+    "signal_observed": true,
+    "log": "before.log",
+    "log_sha256": "21897dcfbf196bd86b0ed6ccde9ea82dfd86e920193b735756806bfc23d45125",
+    "passed": true
+  },
+  "after": {
+    "exit": 0,
+    "expected_exit": 0,
+    "signal": "+ test/interp/return-call-ref-stack-cleanup.txt",
+    "signal_observed": true,
+    "log": "after.log",
+    "log_sha256": "6640040842bc88d9385496a31ff419b7ab820dadb52e5d6e390fddb342bcd48d",
+    "passed": true
+  },
+  "readiness": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "live_entrypoint": "wasm-interp return_call_ref arithmetic",
+    "setup": {
+      "baseline": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "built",
+        "signal_observed": true,
+        "log": "baseline-setup.log",
+        "log_sha256": "762ce35b8e905413c7a733e1e45666840f7e09b7fada33cc400faf09c889cde9",
+        "passed": true,
+        "name": "Build Debug tools",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\ncmake -S . -B build -DBUILD_LIBWASM=OFF -DBUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Debug >out-cmake.log 2>&1\ncmake --build build -j5 >out-build.log 2>&1\ntest -x build/wasm-interp && test -x build/wat2wasm\nbuild/wasm-interp --version\necho built"
+        ]
+      },
+      "candidate": {
+        "exit": 0,
+        "expected_exit": 0,
+        "signal": "built",
+        "signal_observed": true,
+        "log": "candidate-setup.log",
+        "log_sha256": "762ce35b8e905413c7a733e1e45666840f7e09b7fada33cc400faf09c889cde9",
+        "passed": true,
+        "name": "Build Debug tools",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\ncmake -S . -B build -DBUILD_LIBWASM=OFF -DBUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Debug >out-cmake.log 2>&1\ncmake --build build -j5 >out-build.log 2>&1\ntest -x build/wasm-interp && test -x build/wat2wasm\nbuild/wasm-interp --version\necho built"
+        ]
+      }
+    },
+    "controls": {
+      "baseline": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "+ test/interp/return-call-local-set.txt",
+          "signal_observed": true,
+          "log": "baseline-control-1.log",
+          "log_sha256": "8012d38f513aa5bb44d261e3047fa2051e910b3a6756168e87ab4b252d314836",
+          "passed": true,
+          "name": "Direct tail calls",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-local-set 2>&1 | sed \"s|$PWD/||g\" "
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "+ test/interp/return-call-indirect-stack-cleanup.txt",
+          "signal_observed": true,
+          "log": "baseline-control-2.log",
+          "log_sha256": "e4d894d11c3bf928751d41843f2965ed4ec1bf65aa096cc308c33dcefaab844b",
+          "passed": true,
+          "name": "Indirect tail calls with extra operands",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-indirect-stack-cleanup 2>&1 | sed \"s|$PWD/||g\" "
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "+ test/interp/return-call-catch.txt",
+          "signal_observed": true,
+          "log": "baseline-control-3.log",
+          "log_sha256": "3f3ff38da1d5430fd48eff07146ca305f23746377de0169567d3e476b59d0e29",
+          "passed": true,
+          "name": "Preserve catch handling",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-catch 2>&1 | sed \"s|$PWD/||g\" "
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "+ test/interp/return-call-local-set.txt",
+          "signal_observed": true,
+          "log": "candidate-control-1.log",
+          "log_sha256": "8012d38f513aa5bb44d261e3047fa2051e910b3a6756168e87ab4b252d314836",
+          "passed": true,
+          "name": "Direct tail calls",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-local-set 2>&1 | sed \"s|$PWD/||g\" "
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "+ test/interp/return-call-indirect-stack-cleanup.txt",
+          "signal_observed": true,
+          "log": "candidate-control-2.log",
+          "log_sha256": "e4d894d11c3bf928751d41843f2965ed4ec1bf65aa096cc308c33dcefaab844b",
+          "passed": true,
+          "name": "Indirect tail calls with extra operands",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-indirect-stack-cleanup 2>&1 | sed \"s|$PWD/||g\" "
+          ]
+        },
+        {
+          "exit": 0,
+          "expected_exit": 0,
+          "signal": "+ test/interp/return-call-catch.txt",
+          "signal_observed": true,
+          "log": "candidate-control-3.log",
+          "log_sha256": "3f3ff38da1d5430fd48eff07146ca305f23746377de0169567d3e476b59d0e29",
+          "passed": true,
+          "name": "Preserve catch handling",
+          "command": [
+            "bash",
+            "-ec",
+            "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-catch 2>&1 | sed \"s|$PWD/||g\" "
+          ]
+        }
+      ]
+    },
+    "suite": {
+      "exit": 0,
+      "expected_exit": 0,
+      "signal": "119 passed",
+      "signal_observed": true,
+      "log": "suite.log",
+      "log_sha256": "23c020b62a8c0ad46efe5b66d5de6809769df4dbebebbb2e6652abbb0e6e2bd3",
+      "passed": true,
+      "name": "Interpreter, function references and tail call tests",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\npin=$(git rev-parse HEAD:third_party/testsuite)\ntest \"$pin\" = d76759e746f3564a03f6106ae19679742f2a1831\nmkdir -p third_party/testsuite\ngit --git-dir=\"$(git rev-parse --git-common-dir)/modules/third_party/testsuite\" archive \"$pin\" | tar -x -C third_party/testsuite\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 interp/ spec/function-references/ spec/tail-call/ 2>&1 | sed \"s|$PWD/||g\"  | tee selected.log\ntest \"$(grep -c '^+' selected.log)\" = 119\ngrep '^+ test/spec/function-references/return_call_ref.txt' selected.log\necho '119 passed'"
+      ]
+    },
+    "exclusions": {}
+  },
+  "verdict": "verified"
+}

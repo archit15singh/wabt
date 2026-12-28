@@ -1,0 +1,79 @@
+{
+  "base": "4fdb5de2550cb2816fbeb2c84de5d7b55d469257",
+  "candidate": "58a5a0ac8d861c20086fc81f1efb0f55a3d80d04",
+  "allowed_paths": [
+    "src/interp/binary-reader-interp.cc",
+    "test/interp/return-call-ref-stack-cleanup.txt"
+  ],
+  "regression_paths": [
+    "test/interp/return-call-ref-stack-cleanup.txt"
+  ],
+  "command": [
+    "bash",
+    "-ec",
+    "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-ref-stack-cleanup 2>&1 | sed \"s|$PWD/||g\" "
+  ],
+  "timeout_seconds": 300,
+  "before": {
+    "exit": 1,
+    "contains": "main() => i32:32"
+  },
+  "after": {
+    "exit": 0,
+    "contains": "+ test/interp/return-call-ref-stack-cleanup.txt"
+  },
+  "readiness": {
+    "live_entrypoint": "wasm-interp return_call_ref arithmetic",
+    "setup": {
+      "name": "Build Debug tools",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\ncmake -S . -B build -DBUILD_LIBWASM=OFF -DBUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Debug >out-cmake.log 2>&1\ncmake --build build -j5 >out-build.log 2>&1\ntest -x build/wasm-interp && test -x build/wat2wasm\nbuild/wasm-interp --version\necho built"
+      ],
+      "contains": "built"
+    },
+    "controls": [
+      {
+        "kind": "normal",
+        "name": "Direct tail calls",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-local-set 2>&1 | sed \"s|$PWD/||g\" "
+        ],
+        "contains": "+ test/interp/return-call-local-set.txt"
+      },
+      {
+        "kind": "boundary",
+        "name": "Indirect tail calls with extra operands",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-indirect-stack-cleanup 2>&1 | sed \"s|$PWD/||g\" "
+        ],
+        "contains": "+ test/interp/return-call-indirect-stack-cleanup.txt"
+      },
+      {
+        "kind": "failure",
+        "name": "Preserve catch handling",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 return-call-catch 2>&1 | sed \"s|$PWD/||g\" "
+        ],
+        "contains": "+ test/interp/return-call-catch.txt"
+      }
+    ],
+    "exclusions": {},
+    "suite": {
+      "name": "Interpreter, function references and tail call tests",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\npin=$(git rev-parse HEAD:third_party/testsuite)\ntest \"$pin\" = d76759e746f3564a03f6106ae19679742f2a1831\nmkdir -p third_party/testsuite\ngit --git-dir=\"$(git rev-parse --git-common-dir)/modules/third_party/testsuite\" archive \"$pin\" | tar -x -C third_party/testsuite\npython3.13 test/run-tests.py --bindir \"$PWD/build\" -j4 interp/ spec/function-references/ spec/tail-call/ 2>&1 | sed \"s|$PWD/||g\"  | tee selected.log\ntest \"$(grep -c '^+' selected.log)\" = 119\ngrep '^+ test/spec/function-references/return_call_ref.txt' selected.log\necho '119 passed'"
+      ],
+      "contains": "119 passed"
+    }
+  }
+}
